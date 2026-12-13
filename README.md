@@ -51,7 +51,7 @@ Direct downloads, no updates:
 - **[resource.images.splitflap.nimbus-ru](https://asm0dey.github.io/kodi-splitflap/repo/resource.images.splitflap.nimbus-ru/resource.images.splitflap.nimbus-ru-1.0.1.zip)** — Cyrillic glyph pack
 - **[script.splitflap.source.recentlyadded](https://asm0dey.github.io/kodi-splitflap/repo/script.splitflap.source.recentlyadded/script.splitflap.source.recentlyadded-0.1.1.zip)** — Recently Added source add-on
 - **[script.floppy](https://asm0dey.github.io/kodi-splitflap/repo/script.floppy/script.floppy-0.1.0.zip)** — Floppy watch-history sync ([source](https://github.com/asm0dey/script.floppy))
-- **[service.librarywatchdog](https://asm0dey.github.io/kodi-splitflap/repo/service.librarywatchdog/service.librarywatchdog-1.1.2%2Bpy314.1.zip)** — interim Library Watchdog build that works on Kodi 22, until [the upstream fix](https://github.com/phunkyfish/xbmc-addon-watchdog/pull/7) ships ([source](https://github.com/asm0dey/xbmc-addon-watchdog/tree/kodi22-interim))
+- **[service.librarywatchdog](https://asm0dey.github.io/kodi-splitflap/repo/service.librarywatchdog/service.librarywatchdog-1.1.2+py314.1.zip)** — interim Library Watchdog build that works on Kodi 22, until [the upstream fix](https://github.com/phunkyfish/xbmc-addon-watchdog/pull/7) ships ([source](https://github.com/asm0dey/xbmc-addon-watchdog/tree/kodi22-interim))
 
 Or build one yourself with `tools/build_addon.sh` (see Development below).
 
