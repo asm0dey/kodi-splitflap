@@ -7,6 +7,7 @@ import zipfile
 
 import pytest
 
+from tools import build_repo
 from tools.build_repo import fetch_external, write_listing
 
 
@@ -37,6 +38,12 @@ def test_the_listing_does_not_link_to_itself(tmp_path):
     write_listing(tmp_path)
     write_listing(tmp_path)          # a rebuild must not accumulate entries
     assert links((tmp_path / "index.html").read_text()) == ["icon.png"]
+
+
+@pytest.fixture(autouse=True)
+def _local_releases(tmp_path, monkeypatch):
+    """Serve the test zips from tmp_path instead of GitHub."""
+    monkeypatch.setattr(build_repo, "ALLOWED_ZIP_HOST", tmp_path.as_uri() + "/")
 
 
 def _release_zip(tmp_path, addon_id, xml_id=None):
@@ -70,3 +77,11 @@ def test_external_zip_for_a_different_addon_fails_the_build(tmp_path):
     entry = _release_zip(tmp_path, "script.floppy", xml_id="script.other")
     with pytest.raises(SystemExit, match=r"script\.other"):
         fetch_external(entry, tmp_path / "repo")
+
+
+def test_external_zip_from_anywhere_but_the_allowed_host_fails_the_build(tmp_path):
+    entry = _release_zip(tmp_path, "script.floppy") | {
+        "zip_url": "https://example.com/script.floppy.zip"}
+    with pytest.raises(SystemExit, match="zip_url"):
+        fetch_external(entry, tmp_path / "repo")
+    assert not (tmp_path / "repo").exists()

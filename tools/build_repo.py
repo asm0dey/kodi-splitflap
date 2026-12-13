@@ -29,6 +29,9 @@ import zipfile
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 DOCS = REPO_ROOT / "docs" / "repo"
 EXTERNAL = REPO_ROOT / "external-addons.json"
+# External zips may only come from GitHub release downloads: the URL is read
+# from a file, and an unchecked one could point the build anywhere.
+ALLOWED_ZIP_HOST = "https://github.com/"
 
 # Never ship these, whichever add-on they turn up in. The .otf is a build-time
 # input to the glyph renderer; its licence files DO ship, because the rendered
@@ -82,7 +85,10 @@ def fetch_external(entry: dict, docs: pathlib.Path) -> ET.Element:
     build, not ship something else under this repository's name.
     """
     addon_id = entry["id"]
-    with urllib.request.urlopen(entry["zip_url"], timeout=60) as response:
+    url = entry["zip_url"]
+    if not url.startswith(ALLOWED_ZIP_HOST):
+        raise SystemExit(f"{addon_id}: zip_url must start with {ALLOWED_ZIP_HOST}")
+    with urllib.request.urlopen(url, timeout=60) as response:
         data = response.read()
     digest = hashlib.sha256(data).hexdigest()
     if digest != entry["sha256"]:
