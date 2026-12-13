@@ -8,7 +8,7 @@ import zipfile
 import pytest
 
 from tools import build_repo
-from tools.build_repo import fetch_external, write_listing
+from tools.build_repo import fetch_external, release_zip_url, write_listing
 
 
 def links(html):
@@ -40,10 +40,14 @@ def test_the_listing_does_not_link_to_itself(tmp_path):
     assert links((tmp_path / "index.html").read_text()) == ["icon.png"]
 
 
+RELEASES = "https://github.com/someone/somerepo/releases/download/v0.1.0/"
+
+
 @pytest.fixture(autouse=True)
 def _local_releases(tmp_path, monkeypatch):
     """Serve the test zips from tmp_path instead of GitHub."""
-    monkeypatch.setattr(build_repo, "ALLOWED_ZIP_HOST", tmp_path.as_uri() + "/")
+    monkeypatch.setattr(build_repo, "_download",
+                        lambda url: (tmp_path / url.rsplit("/", 1)[1]).read_bytes())
 
 
 def _release_zip(tmp_path, addon_id, xml_id=None):
@@ -52,7 +56,7 @@ def _release_zip(tmp_path, addon_id, xml_id=None):
         archive.writestr(f"{addon_id}/addon.xml",
                          f'<addon id="{xml_id or addon_id}" version="0.1.0"/>')
         archive.writestr(f"{addon_id}/icon.png", b"png")
-    return {"id": addon_id, "zip_url": path.as_uri(),
+    return {"id": addon_id, "zip_url": RELEASES + path.name,
             "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
 
 
@@ -85,3 +89,20 @@ def test_external_zip_from_anywhere_but_the_allowed_host_fails_the_build(tmp_pat
     with pytest.raises(SystemExit, match="zip_url"):
         fetch_external(entry, tmp_path / "repo")
     assert not (tmp_path / "repo").exists()
+
+
+def test_a_release_url_survives_the_rebuild_unchanged():
+    url = ("https://github.com/asm0dey/xbmc-addon-watchdog/releases/download/"
+           "v1.1.2%2Bpy314.1/service.librarywatchdog-1.1.2%2Bpy314.1.zip")
+    assert release_zip_url(url, "x") == url
+
+
+@pytest.mark.parametrize("url", [
+    "https://github.com/../somerepo/releases/download/v1/a.zip",
+    "https://github.com/someone/somerepo/releases/download/%2E%2E/a.zip",
+    "https://github.com/someone/somerepo/releases/download/v1/a.zip?x=1",
+    "http://github.com/someone/somerepo/releases/download/v1/a.zip",
+])
+def test_anything_but_a_plain_release_download_is_refused(url):
+    with pytest.raises(SystemExit, match="zip_url"):
+        release_zip_url(url, "x")

@@ -20,18 +20,22 @@ import hashlib
 import io
 import json
 import pathlib
+import re
 import shutil
 import sys
 import urllib.request
 import xml.etree.ElementTree as ET
 import zipfile
+from urllib.parse import quote, unquote
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 DOCS = REPO_ROOT / "docs" / "repo"
 EXTERNAL = REPO_ROOT / "external-addons.json"
 # External zips may only come from GitHub release downloads: the URL is read
 # from a file, and an unchecked one could point the build anywhere.
-ALLOWED_ZIP_HOST = "https://github.com/"
+RELEASE_ZIP = re.compile(
+    r"https://github\.com/([\w.-]+)/([\w.-]+)/releases/download/([^/?#]+)/([^/?#]+\.zip)"
+)
 
 # Never ship these, whichever add-on they turn up in. The .otf is a build-time
 # input to the glyph renderer; its licence files DO ship, because the rendered
@@ -77,6 +81,21 @@ def package(source: pathlib.Path, version: str) -> pathlib.Path:
     return out
 
 
+def release_zip_url(url: str, addon_id: str) -> str:
+    """Rebuild a GitHub release-download URL from its checked, re-encoded parts."""
+    match = RELEASE_ZIP.fullmatch(url)
+    parts = [unquote(part) for part in match.groups()] if match else []
+    if not parts or any(part in {".", ".."} for part in parts):
+        raise SystemExit(f"{addon_id}: zip_url is not a GitHub release download: {url}")
+    owner, repo, tag, asset = (quote(part, safe="") for part in parts)
+    return f"https://github.com/{owner}/{repo}/releases/download/{tag}/{asset}"
+
+
+def _download(url: str) -> bytes:
+    with urllib.request.urlopen(url, timeout=60) as response:
+        return response.read()
+
+
 def fetch_external(entry: dict, docs: pathlib.Path) -> ET.Element:
     """Download one external add-on's release zip into the datadir.
 
@@ -85,11 +104,7 @@ def fetch_external(entry: dict, docs: pathlib.Path) -> ET.Element:
     build, not ship something else under this repository's name.
     """
     addon_id = entry["id"]
-    url = entry["zip_url"]
-    if not url.startswith(ALLOWED_ZIP_HOST):
-        raise SystemExit(f"{addon_id}: zip_url must start with {ALLOWED_ZIP_HOST}")
-    with urllib.request.urlopen(url, timeout=60) as response:
-        data = response.read()
+    data = _download(release_zip_url(entry["zip_url"], addon_id))
     digest = hashlib.sha256(data).hexdigest()
     if digest != entry["sha256"]:
         raise SystemExit(f"{addon_id}: sha256 {digest} != pinned {entry['sha256']}")
