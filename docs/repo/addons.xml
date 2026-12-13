@@ -92,4 +92,47 @@
     <license>GPL-2.0-or-later</license>
     <source>https://github.com/asm0dey/script.floppy</source>
   </extension>
+</addon><addon id="service.librarywatchdog" name="Library Watchdog" version="1.1.2+py314.1" provider-name="takoi, Ross Nicholson">
+    <requires>
+        <import addon="xbmc.python" version="3.0.0" />
+        <import addon="script.module.watchdog" version="0.10.2" />
+    </requires>
+    <extension point="xbmc.service" library="service.py" />
+    <extension point="xbmc.python.script" library="script.py" />
+    <extension point="xbmc.addon.metadata">
+        <summary lang="en_GB">Instant library update on file system changes</summary>
+        <description lang="en_GB">Library Watchdog will watch your media sources for changes and automatically update the library when new files are added or removed. Update is instant.</description>
+        <platform>all</platform>
+        <license>GPL-3.0-or-later</license>
+        <forum>https://forum.kodi.tv/showthread.php?tid=128896</forum>
+        <source>https://github.com/phunkyfish/xbmc-addon-watchdog</source>
+        <assets>
+            <icon>icon.png</icon>
+        </assets>
+        <news>
+v1.1.2+py314.1
+- Interim build: fix pollers on Python 3.14 (Kodi 22), upstream PR #7
+- Log poller errors and keep polling instead of stopping silently
+
+v1.1.2
+- Support json.loads for both less python 3.9 and newer
+
+v1.1.1
+- Fix monitor class being used incorrectly so addon can start
+
+v1.1.0
+- Update dependencies
+- Enable virtual filesystems nby fixing py3 unicode issues
+- Update abortRequested() API calls
+
+v1.0.0
+- Remove script.module.pathtools and script.module.watchdog so they are correctly referenced upstream
+
+v0.9.8
+- convert addon to work on py3
+
+v0.9.7
+- increased number of possible custom sources to 10
+        </news>
+    </extension>
 </addon></addons>
