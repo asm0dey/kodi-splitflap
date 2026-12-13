@@ -3,5 +3,10 @@
     "id": "script.floppy",
     "zip_url": "https://github.com/asm0dey/script.floppy/releases/download/v0.1.0/script.floppy-0.1.0.zip",
     "sha256": "51b235a76931a5a55f1de1eb33e53c7405abb9d773a661551c2a8553a55b3bbd"
+  },
+  {
+    "id": "service.librarywatchdog",
+    "zip_url": "https://github.com/asm0dey/xbmc-addon-watchdog/releases/download/v1.1.2%2Bpy314.1/service.librarywatchdog-1.1.2%2Bpy314.1.zip",
+    "sha256": "d40f4e638f6241d3d42767ee4be320c4635d72c3e297f11056448e995ae86038"
   }
 ]
