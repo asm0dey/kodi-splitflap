@@ -47,9 +47,9 @@ add-on directories. Name the source `splitflap`, then Install from zip file
 
 Direct downloads, no updates:
 
-- **[screensaver.splitflap](https://asm0dey.github.io/kodi-splitflap/repo/screensaver.splitflap/screensaver.splitflap-0.1.16.zip)** — the screensaver
-- **[resource.images.splitflap.nimbus-ru](https://asm0dey.github.io/kodi-splitflap/repo/resource.images.splitflap.nimbus-ru/resource.images.splitflap.nimbus-ru-1.0.1.zip)** — Cyrillic glyph pack
-- **[script.splitflap.source.recentlyadded](https://asm0dey.github.io/kodi-splitflap/repo/script.splitflap.source.recentlyadded/script.splitflap.source.recentlyadded-0.1.1.zip)** — Recently Added source add-on
+- **[screensaver.splitflap](https://asm0dey.github.io/kodi-splitflap/repo/screensaver.splitflap/screensaver.splitflap-0.1.17.zip)** — the screensaver
+- **[resource.images.splitflap.nimbus-ru](https://asm0dey.github.io/kodi-splitflap/repo/resource.images.splitflap.nimbus-ru/resource.images.splitflap.nimbus-ru-1.0.2.zip)** — Cyrillic glyph pack
+- **[script.splitflap.source.recentlyadded](https://asm0dey.github.io/kodi-splitflap/repo/script.splitflap.source.recentlyadded/script.splitflap.source.recentlyadded-0.1.2.zip)** — Recently Added source add-on
 - **[script.floppy](https://asm0dey.github.io/kodi-splitflap/repo/script.floppy/script.floppy-0.1.0.zip)** — Floppy watch-history sync ([source](https://github.com/asm0dey/script.floppy))
 - **[service.librarywatchdog](https://asm0dey.github.io/kodi-splitflap/repo/service.librarywatchdog/service.librarywatchdog-1.1.2+py314.1.zip)** — interim Library Watchdog build that works on Kodi 22, until [the upstream fix](https://github.com/phunkyfish/xbmc-addon-watchdog/pull/7) ships ([source](https://github.com/asm0dey/xbmc-addon-watchdog/tree/kodi22-interim))
 
@@ -150,16 +150,13 @@ showing the last items it did get.
 ## Writing a source add-on
 
 A source add-on supplies board content; this add-on renders it. Give it an
-id under `script.splitflap.source.`, declare both extension points, and
+id under `script.splitflap.source.`, declare a script extension, and
 expose `create_source()` from `source.py`:
 
 ```xml
-<!-- module: how source.py is imported. script: what makes Kodi's add-on
-     browser show it -- pure modules are hidden as dependencies. -->
 <extension point="xbmc.python.script" library="default.py">
   <provides>executable</provides>
 </extension>
-<extension point="xbmc.python.module" library="."/>
 ```
 
 ```python

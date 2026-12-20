@@ -20,7 +20,6 @@ from collections.abc import Callable, Sequence
 from typing import Any, Literal, TypedDict
 
 ADDON_ID = "script.splitflap.source.recentlyadded"
-EMPTY_LINE = "NO RECENT ADDITIONS"
 DEFAULT_DWELL = 15.0
 DEFAULT_LIMIT = 20
 
@@ -79,9 +78,9 @@ def _lines_for(item: Item) -> list[str]:
     return lines
 
 
-def _empty() -> ContentDict:
+def _empty(line: str) -> ContentDict:
     """The board shown when the library has nothing recent."""
-    return {"lines": [EMPTY_LINE],
+    return {"lines": [line],
             "accents": [{"before_line": 0}],
             "refresh_in": None}
 
@@ -105,8 +104,10 @@ class RecentlyAddedSource:
         clock: Callable[[], float] | None = None,
         dwell: float = DEFAULT_DWELL,
         limit: int = DEFAULT_LIMIT,
+        empty_line: str = "",
     ) -> None:
         self._fetch = fetch
+        self._empty_line = empty_line
         self._clock = clock or time.time
         self._dwell = max(float(dwell), 0.0)
         self._limit = max(int(limit), 1)
@@ -132,14 +133,14 @@ class RecentlyAddedSource:
         if item is not None:
             self._current = format_item(item)
         elif self._current is None:
-            self._current = _empty()
+            self._current = _empty(self._empty_line)
         self._shown_at = now
 
     def next(self) -> ContentDict:
         now = self._clock()
         if self._current is None or now - self._shown_at >= self._dwell:
             self._advance(now)
-        current = self._current or _empty()
+        current = self._current or _empty(self._empty_line)
         return {**current,
                 "refresh_in": max(self._dwell - (now - self._shown_at), 0.0)}
 
@@ -184,4 +185,5 @@ def create_source() -> RecentlyAddedSource:
         fetch=kodi_fetch,
         dwell=dwell or DEFAULT_DWELL,
         limit=limit or DEFAULT_LIMIT,
+        empty_line=addon.getLocalizedString(30021),
     )

@@ -1,6 +1,6 @@
 """Find sources supplied by other add-ons.
 
-A contributor declares a normal xbmc.python.module extension with an id
+A contributor declares an xbmc.python.script extension with an id
 under SOURCE_PREFIX and exposes create_source(). We discover it, import
 it, and call it -- no dependency declaration needed, which is the part
 that has to be right, because we cannot declare a dependency on add-ons
@@ -96,12 +96,10 @@ def list_choices(
 def kodi_list_addons() -> list[tuple[str, str]]:
     """Enumerate installed contributors via JSON-RPC.
 
-    Both add-on types, because a contributor needs both extension points:
-    xbmc.python.module is how its source.py is imported, but Kodi's add-on
-    browser hides pure modules as dependencies, so it also declares
-    xbmc.python.script to be installable at all. Which type a multi-type
-    add-on answers to is Kodi's business; asking for both and de-duplicating
-    is ours.
+    Both add-on types: xbmc.python.script is the documented one, and
+    xbmc.python.module is what contributors were asked to declare before.
+    An add-on with both may answer to either, so ask for both and
+    de-duplicate.
     """
     import json
 

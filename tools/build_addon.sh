@@ -33,7 +33,7 @@ mkdir -p "build/staging/${ID}" build
 # .zed/, setup.cfg, pyrightconfig.json, uv.lock, pyproject.toml.
 SRC="screensaver.splitflap"
 cp "$SRC/addon.xml" "$SRC/default.py" "$SRC/chooser.py" "build/staging/${ID}/"
-cp LICENSE "build/staging/${ID}/" 2>/dev/null || true
+cp "$SRC/LICENSE.txt" "build/staging/${ID}/"
 for asset in icon.png fanart.jpg; do
   if [[ -f "$SRC/$asset" ]]; then
     cp "$SRC/$asset" "build/staging/${ID}/"

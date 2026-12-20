@@ -1,4 +1,4 @@
-import json
+import pathlib
 
 from resources.lib.charset import TOFU
 from resources.lib.glyphs import GlyphIndex, glyph_dirs, pack_letterset
@@ -88,47 +88,20 @@ def test_glyph_dirs_with_pack_orders_profile_pack_then_bundled():
     ]
 
 
-def _reader(**files):
-    """files: path -> text. Missing paths read as None, like a real VFS."""
-    return lambda path: files.get(path)
+def test_pack_letterset_reads_chars_from_the_glyph_file_names():
+    names = ["t_0410.png", "b_0410.png", "t_0411.png", "b_0411.png"]
+    assert pack_letterset(names) == {"\u0410", "\u0411"}
 
 
-def test_pack_letterset_reads_chars_from_pack_json():
-    letterset = "АБВ"
-    read = _reader(**{
-        "pack/pack.json": json.dumps({"chars": letterset}),
-    })
-    chars, warning = pack_letterset("pack", read)
-    assert chars == tuple(letterset)
-    assert warning is None
+def test_pack_letterset_ignores_files_that_are_not_glyphs():
+    assert pack_letterset(["icon.png", "t_accent.png", "t_ffffffff.png"]) == set()
 
 
-def test_pack_letterset_missing_file_degrades_with_warning():
-    chars, warning = pack_letterset("pack", _reader())
-    assert chars == ()
-    assert warning is not None
-    assert "pack.json" in warning
-
-
-def test_pack_letterset_malformed_json_degrades_with_warning():
-    read = _reader(**{"pack/pack.json": "{not json"})
-    chars, warning = pack_letterset("pack", read)
-    assert chars == ()
-    assert warning is not None
-
-
-def test_pack_letterset_missing_chars_key_degrades_with_warning():
-    read = _reader(**{"pack/pack.json": json.dumps({"font": "x.otf"})})
-    chars, warning = pack_letterset("pack", read)
-    assert chars == ()
-    assert warning is not None
-
-
-def test_pack_letterset_non_string_chars_degrades_with_warning():
-    read = _reader(**{"pack/pack.json": json.dumps({"chars": 123})})
-    chars, warning = pack_letterset("pack", read)
-    assert chars == ()
-    assert warning is not None
+def test_shipped_pack_keeps_its_glyphs_where_kodi_looks():
+    """Kodi maps resource://<id>/ onto the add-on's resources/ directory."""
+    pack = (pathlib.Path(__file__).resolve().parent.parent
+            / "resource.images.splitflap.nimbus-ru" / "resources")
+    assert "\u0410" in pack_letterset(p.name for p in pack.iterdir())
 
 
 def test_pack_contributed_characters_become_available_through_charset():
@@ -137,10 +110,8 @@ def test_pack_contributed_characters_become_available_through_charset():
     candidate set -- glyph files existing in the pack dir alone are not
     enough, since charset() only probes what it's given as candidates.
     """
-    read = _reader(**{"pack/pack.json": json.dumps({"chars": "АБВ"})})
-    pack_chars, warning = pack_letterset("pack", read)
-    assert warning is None
-    cyr = pack_chars[0]   # Cyrillic capital A, U+0410
+    pack_chars = pack_letterset(["t_0410.png", "b_0410.png"])
+    (cyr,) = pack_chars   # Cyrillic capital A, U+0410
 
     exists = fake_fs(("pack", "t_0410.png"), ("pack", "b_0410.png"))
     idx = GlyphIndex(["pack"], exists)

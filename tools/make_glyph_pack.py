@@ -12,7 +12,6 @@ bundle completely and keeps the board typographically consistent, which is
 why this builder warns when ASCII is left out.
 """
 import argparse
-import json
 import os
 import re
 import shutil
@@ -174,20 +173,12 @@ def build_pack(
     staging = tempfile.mkdtemp()
     try:
         root = os.path.join(staging, addon_id)
-        os.makedirs(root)
-        render_glyphs(chars, font, root, half_w, half_h)
+        # Kodi maps resource://<id>/ onto the add-on's resources/ directory.
+        render_glyphs(
+            chars, font, os.path.join(root, "resources"), half_w, half_h)
 
         with open(os.path.join(root, "addon.xml"), "w", encoding="utf-8") as handle:
             handle.write(ADDON_XML.format(id=addon_id, name=name))
-
-        metrics = {
-            "font": os.path.basename(font),
-            "chars": chars,
-            "half_w": half_w,
-            "half_h": half_h,
-        }
-        with open(os.path.join(root, "pack.json"), "w", encoding="utf-8") as handle:
-            json.dump(metrics, handle, indent=2)
 
         with zipfile.ZipFile(out_zip, "w", zipfile.ZIP_DEFLATED) as zf:
             for folder, _dirs, files in os.walk(root):

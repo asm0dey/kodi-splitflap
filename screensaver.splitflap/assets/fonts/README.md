@@ -1,14 +1,14 @@
 # Bundled font: Nimbus Sans
 
-- **Font:** Nimbus Sans, Regular weight.
+- **Font:** Nimbus Sans, Bold weight.
 - **Source:** URW Base 35 fonts, fetched from
-  `https://raw.githubusercontent.com/ArtifexSoftware/urw-base35-fonts/master/fonts/NimbusSans-Regular.otf`.
+  `https://raw.githubusercontent.com/ArtifexSoftware/urw-base35-fonts/master/fonts/NimbusSans-Bold.otf`.
 - **Licence:** AGPLv3, with a font exception permitting embedding in
   documents regardless of the document's own licence.
-  - `LICENSE-nimbus.txt` is the exception notice, fetched from the same
+  - `license-nimbus.txt` is the exception notice, fetched from the same
     repository's `LICENSE` file. It refers to "the file COPYING" for the
     licence text itself.
-  - `COPYING-nimbus.txt` is that referenced licence text — the full GNU
+  - `copying-nimbus.txt` is that referenced licence text — the full GNU
     Affero General Public Licence, Version 3 — fetched from
     `https://www.gnu.org/licenses/agpl-3.0.txt`.
   - Both files must ship together with this font wherever it is
