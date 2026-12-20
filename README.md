@@ -121,6 +121,22 @@ its id.
 Arabic and Devanagari are out of scope: a cell grid cannot render connected
 scripts. Real split-flap hardware has the same limitation.
 
+### How a pack is loaded
+
+Each time the screensaver starts, it lists `resource://<pack id>/`, which Kodi
+maps to the pack's `resources/` directory. Each character is two images, named
+by its code point in hex: `t_0416.png` and `b_0416.png` are the top and bottom
+halves of Ж. The file names are the only index; there is no manifest.
+
+For every character, the first place that has it wins:
+
+1. `glyphs/` in the screensaver's own profile directory
+2. the selected pack
+3. the bundled set
+
+A character found in none of them shows as □. If the pack is missing or
+disabled, the board uses the bundled set.
+
 ## Recently Added
 
 A bundled source add-on, `script.splitflap.source.recentlyadded`, boards the
