@@ -61,15 +61,15 @@ updates, so step 1 above is the shorter path to the same place.
 If you only want the screensaver and do not care about updates, take the zip
 directly — it will not update itself, and you will not get glyph packs:
 
-- [screensaver.splitflap-0.1.17.zip](repo/screensaver.splitflap/screensaver.splitflap-0.1.17.zip)
+- [screensaver.splitflap-0.1.18.zip](repo/screensaver.splitflap/screensaver.splitflap-0.1.18.zip)
 
 ## What's here
 
 | Add-on | What it is |
 |---|---|
-| [`screensaver.splitflap`](repo/screensaver.splitflap/screensaver.splitflap-0.1.17.zip) | the screensaver |
+| [`screensaver.splitflap`](repo/screensaver.splitflap/screensaver.splitflap-0.1.18.zip) | the screensaver |
 | [`resource.images.splitflap.nimbus-ru`](repo/resource.images.splitflap.nimbus-ru/resource.images.splitflap.nimbus-ru-1.0.2.zip) | a glyph pack adding Cyrillic |
-| [`script.splitflap.source.recentlyadded`](repo/script.splitflap.source.recentlyadded/script.splitflap.source.recentlyadded-0.1.2.zip) | a source add-on showing the latest library additions |
+| [`script.splitflap.source.recentlyadded`](repo/script.splitflap.source.recentlyadded/script.splitflap.source.recentlyadded-0.1.3.zip) | a source add-on showing the latest library additions |
 | [`script.floppy`](repo/script.floppy/script.floppy-0.1.0.zip) | syncs watch history and resume points with a self-hosted [Floppy](https://github.com/dannyvfilms/Floppy) server ([source](https://github.com/asm0dey/script.floppy)) |
 | [`service.librarywatchdog`](repo/service.librarywatchdog/service.librarywatchdog-1.1.2+py314.1.zip) | interim [Library Watchdog](https://github.com/phunkyfish/xbmc-addon-watchdog) build that works on Kodi 22, until [the upstream fix](https://github.com/phunkyfish/xbmc-addon-watchdog/pull/7) ships ([source](https://github.com/asm0dey/xbmc-addon-watchdog/tree/kodi22-interim)) |
 | [`repository.splitflap`](repo/repository.splitflap/repository.splitflap-1.1.0.zip) | this repository, so the others self-update |

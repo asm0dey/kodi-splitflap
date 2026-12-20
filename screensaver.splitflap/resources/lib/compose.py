@@ -6,6 +6,8 @@ Empty-token rule: a value resolving empty drops its line, and a board
 resolving wholly empty is skipped -- so an unconfigured weather addon
 means the weather board never appears, rather than a board of blanks.
 """
+from __future__ import annotations
+
 from collections.abc import Sequence
 from typing import NamedTuple
 

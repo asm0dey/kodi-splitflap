@@ -11,6 +11,8 @@ A source that raises is disabled for the session and we fall back. A
 source that HANGS freezes the screensaver -- accepted, since the built-in
 sources cannot hang; revisit when contributor discovery ships.
 """
+from __future__ import annotations
+
 from collections.abc import Callable
 from typing import Any, Protocol
 

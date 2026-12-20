@@ -5,6 +5,8 @@ tofu. Tofu is bundled like any other glyph, so the fallback can never
 itself be missing -- if it is, that is a packaging bug and we say so
 loudly rather than recursing.
 """
+from __future__ import annotations
+
 import re
 from collections.abc import Callable, Iterable
 

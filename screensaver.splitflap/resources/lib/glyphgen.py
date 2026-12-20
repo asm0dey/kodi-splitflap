@@ -7,6 +7,8 @@ drifting apart visually.
 Cards and their shading are baked into the greyscale image; a colordiffuse
 tint is applied by Kodi at runtime.
 """
+from __future__ import annotations
+
 import os
 from collections.abc import Iterable
 from typing import TYPE_CHECKING
@@ -192,7 +194,7 @@ def render_glyphs(
     return written
 
 
-def _shaded_card(half_w: int, half_h: int, full_h: int) -> "Image":
+def _shaded_card(half_w: int, half_h: int, full_h: int) -> Image:
     """A two-half card with the depth cues a real split-flap board has.
 
     Three of them, in order of how much they matter:

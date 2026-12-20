@@ -18,6 +18,7 @@ Settings colours and the row/column -> tile index arithmetic are validated
 and computed by the pure `colour` and `geometry` modules respectively, not
 here -- this file only calls them and reacts to what they say.
 """
+from __future__ import annotations
 
 from collections.abc import Iterable
 

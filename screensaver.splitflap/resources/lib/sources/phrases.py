@@ -6,6 +6,8 @@ also makes "my curated list plus a remote one" work for free.
 Ordering is shuffled without repeat until the pool is exhausted. Plain
 random visibly repeats within a few boards and reads as a bug.
 """
+from __future__ import annotations
+
 import random
 from collections.abc import Sequence
 

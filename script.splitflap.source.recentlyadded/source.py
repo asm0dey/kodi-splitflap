@@ -16,15 +16,15 @@ screensaver never dictates how often a source changes.
 from __future__ import annotations
 
 import time
-from collections.abc import Callable, Sequence
-from typing import Any, Literal, TypedDict
+from collections.abc import Sequence
+from typing import Any, Callable, Dict, List, Literal, Tuple, TypedDict
 
 ADDON_ID = "script.splitflap.source.recentlyadded"
 DEFAULT_DWELL = 15.0
 DEFAULT_LIMIT = 20
 
-Item = dict[str, Any]
-Fetch = Callable[[int], tuple[list[Item], list[Item]]]
+Item = Dict[str, Any]
+Fetch = Callable[[int], Tuple[List[Item], List[Item]]]
 
 
 # The screensaver's content contract, copied rather than imported: a

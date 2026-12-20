@@ -9,6 +9,8 @@ Our drum is longer than any real board's -- Solari modules carried 40 to 64
 flaps, extended ASCII gives us ~142 -- so a full wrap is stride-sampled
 rather than contiguous. MAX_STEPS is a tuning constant, not a derived one.
 """
+from __future__ import annotations
+
 from collections.abc import Iterable
 
 from .charset import BLANK, core_drum

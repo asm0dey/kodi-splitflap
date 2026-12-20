@@ -4,6 +4,8 @@ Parsing is pure and tested; the network call is injected, so nothing here
 touches a socket under test. The caller runs load() on a background thread
 -- it must never sit on the render loop.
 """
+from __future__ import annotations
+
 import json
 from collections.abc import Callable
 from urllib.request import urlopen

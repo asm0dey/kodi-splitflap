@@ -6,6 +6,8 @@ the board fills the width and letterboxes vertically, exactly as the
 reference does. Deriving columns by filling the HEIGHT instead yields 18
 columns at six rows and does not match.
 """
+from __future__ import annotations
+
 import dataclasses
 from typing import Literal, NamedTuple
 
@@ -32,7 +34,7 @@ class Cell(NamedTuple):
 HALVES: tuple[Half, Half] = ("top", "bottom")
 
 
-@dataclasses.dataclass(frozen=True, slots=True)
+@dataclasses.dataclass(frozen=True)
 class Geometry:
     """The board's measurements. Computed once per activation, never mutated."""
 
