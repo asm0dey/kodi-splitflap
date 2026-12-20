@@ -12,7 +12,7 @@ root = pathlib.Path(sys.argv[1])
 sys.path.insert(0, str(root))
 for name in ("xbmc", "xbmcaddon", "xbmcvfs"):
     sys.modules[name] = MagicMock()
-# A real class: default.py subclasses it.
+# A real class: screensaver.py subclasses it.
 sys.modules["xbmcgui"] = MagicMock(WindowXMLDialog=object)
 
 modules = sorted(root.rglob("*.py"))

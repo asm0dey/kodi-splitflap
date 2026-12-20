@@ -27,7 +27,7 @@ class _SourceLike(Protocol):
     without inheriting from anything of ours. `id` is also declared here
     (rotator's copy doesn't need it) because discover() guarantees every
     returned source has one -- defaulted to the addon id when the
-    contributor didn't set its own -- and default.py matches on it.
+    contributor didn't set its own -- and screensaver.py matches on it.
     """
 
     id: str
