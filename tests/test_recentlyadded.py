@@ -31,7 +31,8 @@ def source(items, dwell=10.0, limit=20, clock=None, fetches=None, calls=None):
         return pages[min(len(calls) - 1, len(pages) - 1)]
 
     return recent.RecentlyAddedSource(
-        fetch=fetch, clock=clock or Clock(), dwell=dwell, limit=limit)
+        fetch=fetch, clock=clock or Clock(), dwell=dwell, limit=limit,
+        empty_line="NOTHING NEW")
 
 
 # --- merge ---------------------------------------------------------------
@@ -140,7 +141,7 @@ def test_the_fetch_asks_for_the_configured_count():
 # --- degenerate libraries ------------------------------------------------
 
 def test_an_empty_library_says_so():
-    assert source(([], [])).next()["lines"] == ["NO RECENT ADDITIONS"]
+    assert source(([], [])).next()["lines"] == ["NOTHING NEW"]
 
 
 def test_a_failing_fetch_does_not_raise():
@@ -148,8 +149,9 @@ def test_a_failing_fetch_does_not_raise():
         raise RuntimeError("no library")
 
     src = recent.RecentlyAddedSource(
-        fetch=boom, clock=Clock(), dwell=1.0, limit=5)
-    assert src.next()["lines"] == ["NO RECENT ADDITIONS"]
+        fetch=boom, clock=Clock(), dwell=1.0, limit=5,
+        empty_line="NOTHING NEW")
+    assert src.next()["lines"] == ["NOTHING NEW"]
 
 
 def test_a_failing_refetch_keeps_showing_the_last_known_items():

@@ -24,9 +24,7 @@ SETTING = "source_addon_id"
 
 
 def log(message: str) -> None:
-    # INFO, not DEBUG: this script exists to be clicked, and "did the button
-    # even run?" is the first question when it appears to do nothing.
-    xbmc.log(f"splitflap chooser: {message}", xbmc.LOGINFO)
+    xbmc.log(f"splitflap chooser: {message}", xbmc.LOGDEBUG)
 
 
 def _name_of(addon_id: str) -> str:

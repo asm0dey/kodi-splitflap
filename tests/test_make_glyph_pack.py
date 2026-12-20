@@ -26,8 +26,7 @@ def test_pack_zip_contains_addon_xml_and_glyphs(tmp_path):
     with zipfile.ZipFile(out) as zf:
         names = zf.namelist()
     assert "resource.images.splitflap.test/addon.xml" in names
-    assert "resource.images.splitflap.test/t_0041.png" in names
-    assert "resource.images.splitflap.test/pack.json" in names
+    assert "resource.images.splitflap.test/resources/t_0041.png" in names
 
 
 def test_addon_xml_declares_the_resource_images_type(tmp_path):
@@ -57,19 +56,6 @@ def test_addon_xml_declares_kodi_resource_dependency(tmp_path):
     imported = [imp.get("addon") for imp in root.findall("./requires/import")]
     assert "kodi.resource" in imported
     assert "xbmc.gui" not in imported
-
-
-def test_pack_json_records_metrics(tmp_path):
-    import json
-    out = str(tmp_path / "pack.zip")
-    build_pack(FONT, "A", "resource.images.splitflap.test", "Test Pack",
-               out, 40, 36)
-    with zipfile.ZipFile(out) as zf:
-        meta = json.loads(
-            zf.read("resource.images.splitflap.test/pack.json").decode("utf-8"))
-    assert meta["half_w"] == 40
-    assert meta["half_h"] == 36
-    assert "NimbusSans" in meta["font"]
 
 
 def test_warns_when_the_letterset_omits_ascii(tmp_path, capsys):

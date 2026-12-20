@@ -17,46 +17,55 @@
       <icon>icon.png</icon>
     </assets>
   </extension>
-</addon><addon id="resource.images.splitflap.nimbus-ru" name="Split-Flap - Nimbus, Latin + Cyrillic" version="1.0.1" provider-name="splitflap">
+</addon><addon id="resource.images.splitflap.nimbus-ru" name="Split-Flap - Nimbus, Latin + Cyrillic" version="1.0.2" provider-name="asm0dey">
   <requires>
     <import addon="kodi.resource" version="1.0.0" />
   </requires>
   <extension point="kodi.resource.images" />
   <extension point="xbmc.addon.metadata">
     <summary lang="en_GB">Glyph pack for Split-Flap Board</summary>
-    <description lang="en_GB">Split-Flap - Nimbus, Latin + Cyrillic</description>
+    <description lang="en_GB">Latin and Cyrillic character tiles for the Split-Flap Board screensaver, rendered from Nimbus Sans Bold. Set the screensaver's Glyph pack setting to this add-on's id to use them.</description>
+    <license>AGPL-3.0-only</license>
     <platform>all</platform>
+    <source>https://github.com/asm0dey/kodi-splitflap</source>
+    <website>https://asm0dey.github.io/kodi-splitflap/</website>
+    <assets>
+      <icon>icon.png</icon>
+    </assets>
   </extension>
-</addon><addon id="screensaver.splitflap" name="Split-Flap Board" version="0.1.16" provider-name="finkel">
+</addon><addon id="screensaver.splitflap" name="Split-Flap Board" version="0.1.17" provider-name="asm0dey">
   <requires>
-    <import addon="xbmc.python" version="3.0.0" />
+    <import addon="xbmc.python" version="3.0.1" />
   </requires>
   <extension point="xbmc.ui.screensaver" library="default.py" />
   <extension point="xbmc.python.script" library="chooser.py" />
   <extension point="xbmc.addon.metadata">
     <summary lang="en_GB">A mechanical split-flap departure board</summary>
     <description lang="en_GB">Renders a Solari-style split-flap board showing phrases, the time, and the weather. Characters flap through the drum exactly as the hardware does.</description>
-    <license>GPL-2.0-or-later</license>
+    <license>GPL-2.0-or-later AND AGPL-3.0-only</license>
     <platform>all</platform>
+    <source>https://github.com/asm0dey/kodi-splitflap</source>
+    <website>https://asm0dey.github.io/kodi-splitflap/</website>
     <assets>
       <icon>icon.png</icon>
       <fanart>fanart.jpg</fanart>
     </assets>
   </extension>
-</addon><addon id="script.splitflap.source.recentlyadded" name="Split-Flap — Recently Added" version="0.1.1" provider-name="finkel">
+</addon><addon id="script.splitflap.source.recentlyadded" name="Split-Flap — Recently Added" version="0.1.2" provider-name="asm0dey">
   <requires>
-    <import addon="xbmc.python" version="3.0.0" />
+    <import addon="xbmc.python" version="3.0.1" />
   </requires>
   
   <extension point="xbmc.python.script" library="default.py" name="Split-Flap — Recently Added">
     <provides>executable</provides>
   </extension>
-  <extension point="xbmc.python.module" library="." />
   <extension point="xbmc.addon.metadata">
     <summary lang="en_GB">Latest library additions for the Split-Flap Board</summary>
     <description lang="en_GB">Supplies the Split-Flap Board screensaver with the newest additions to Kodi's video library — movies and episodes merged newest-first, one per board. Set the screensaver's Show setting to Add-on to use it.</description>
     <license>GPL-2.0-or-later</license>
     <platform>all</platform>
+    <source>https://github.com/asm0dey/kodi-splitflap</source>
+    <website>https://asm0dey.github.io/kodi-splitflap/</website>
     <assets>
       <icon>icon.png</icon>
     </assets>

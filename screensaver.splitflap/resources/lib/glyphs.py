@@ -5,12 +5,16 @@ tofu. Tofu is bundled like any other glyph, so the fallback can never
 itself be missing -- if it is, that is a packaging bug and we say so
 loudly rather than recursing.
 """
-import json
+import re
 from collections.abc import Callable, Iterable
 
 from .charset import TOFU
 from .geometry import Half
 from .glyphgen import accent_filename, glyph_filename
+
+# The top halves glyphgen.glyph_filename() writes. At most five digits, so a
+# stray name can never be outside chr()'s range.
+_TOP_GLYPH_RE = re.compile(r"t_([0-9a-f]{4,5})\.png")
 
 
 def glyph_dirs(profile: str, addon_path: str, glyph_pack: str) -> list[str]:
@@ -109,37 +113,14 @@ class GlyphIndex:
         return out
 
 
-def pack_letterset(
-    pack_dir: str, read: Callable[[str], str | None]
-) -> tuple[tuple[str, ...], str | None]:
-    """Read a glyph pack's declared letterset from its `pack.json`.
+def pack_letterset(filenames: Iterable[str]) -> set[str]:
+    """The characters a glyph pack supplies, read from its file names.
 
     A pack can ADD characters the bundled set doesn't cover (e.g. Cyrillic),
-    but only characters actually offered as CANDIDATES ever reach
-    `GlyphIndex.charset` -- the search dirs alone don't widen what's probed
-    for. This is what supplies those extra candidates.
-
-    `read` mirrors how `exists` is injected into `GlyphIndex`: the caller
-    supplies the file-reading side effect, this stays pure and testable.
-    It must return the file's text, or None if the path doesn't exist.
-
-    Returns `(chars, warning)`. On success `warning` is None. On a missing
-    or malformed `pack.json`, `chars` is empty (the caller's own candidate
-    set -- the bundled charset -- is untouched) and `warning` describes
-    what went wrong, for the caller to log; this function has no logging
-    channel of its own.
+    but only characters offered as CANDIDATES ever reach
+    `GlyphIndex.charset`. The names are the source because Kodi serves
+    nothing but images from an image resource add-on: a manifest file
+    beside the glyphs cannot be read through `resource://`.
     """
-    path = f"{pack_dir}/pack.json"
-    text = read(path)
-    if text is None:
-        return (), f"no pack.json found at {path}"
-    try:
-        data = json.loads(text)
-        chars = data["chars"]
-        if not isinstance(chars, str):
-            raise TypeError(
-                f"'chars' must be a string, got {type(chars).__name__}"
-            )
-    except (json.JSONDecodeError, KeyError, TypeError) as exc:
-        return (), f"malformed pack.json at {path}: {exc}"
-    return tuple(chars), None
+    return {chr(int(match[1], 16))
+            for match in map(_TOP_GLYPH_RE.fullmatch, filenames) if match}

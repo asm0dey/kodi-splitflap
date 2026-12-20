@@ -46,7 +46,7 @@ THREAD_JOIN_TIMEOUT_S = 2.0
 
 
 def log(msg: str) -> None:
-    xbmc.log(f"splitflap: {msg}", xbmc.LOGINFO)
+    xbmc.log(f"splitflap: {msg}", xbmc.LOGDEBUG)
 
 
 def log_error(context: str) -> None:
@@ -59,19 +59,6 @@ def _read_text(path: str) -> str:
     # only Kodi's own VFS (not the local libc open()) can read those.
     if not xbmcvfs.exists(path):
         return ""
-    with xbmcvfs.File(path) as handle:
-        return handle.read()
-
-
-def _read_pack_text(path: str) -> str | None:
-    """VFS text reader for `glyphs.pack_letterset`.
-
-    Returns None on a missing file, matching that function's contract --
-    it stays pure and Kodi-free, this is the Kodi-touching side effect
-    injected into it (same pattern as `_read_text` above).
-    """
-    if not xbmcvfs.exists(path):
-        return None
     with xbmcvfs.File(path) as handle:
         return handle.read()
 
@@ -127,15 +114,14 @@ class Screensaver(xbmcgui.WindowXMLDialog):
             # a pack's glyph files existing on disk isn't enough on its own
             # (GlyphIndex.charset only probes what it's given). A pack can
             # ADD characters the bundle doesn't cover (e.g. Cyrillic), so
-            # its declared letterset must be unioned in here.
+            # its own letterset must be unioned in here.
             candidates = set(bundled_charset())
             pack = cfg["glyph_pack"]
             if pack:
-                pack_chars, warning = pack_letterset(
-                    f"resource://{pack}", _read_pack_text
-                )
-                if warning:
-                    log(f"glyph pack {pack!r} letterset unavailable: {warning}")
+                _dirs, files = xbmcvfs.listdir(f"resource://{pack}/")
+                pack_chars = pack_letterset(files)
+                if not pack_chars:
+                    log(f"glyph pack {pack!r} is missing or has no glyphs")
                 candidates.update(pack_chars)
 
             index = GlyphIndex(dirs, xbmcvfs.exists)
@@ -165,7 +151,7 @@ class Screensaver(xbmcgui.WindowXMLDialog):
         # Guarded end to end: an unhandled exception here would otherwise
         # skip close() entirely (no try/finally), leaving doModal() blocked
         # forever -- onAction only flips self._stop, it never closes the
-        # window itself. Live triggers include _read_text/_read_pack_text's
+        # window itself. Live triggers include _read_text's
         # VFS reads, paint(), and source discover().
         try:
             cfg = self._cfg
