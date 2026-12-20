@@ -1,5 +1,5 @@
 """The picker's pure parts. Kodistubs stands in for Kodi at import time."""
-import chooser
+from resources.lib import chooser
 
 CHOICES = [("script.splitflap.source.a", "Alpha"),
            ("script.splitflap.source.b", "Beta")]
