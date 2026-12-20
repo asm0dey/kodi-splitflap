@@ -5,9 +5,11 @@ being long. The block grows to fit and centres; genuine overflow
 ellipsises into the final cell of a full-width last row, where a board
 running out of space would put it.
 """
+from __future__ import annotations
+
 import dataclasses
 from collections.abc import Sequence
-from typing import Literal, TypedDict
+from typing import Literal, TypedDict, Union
 
 from .charset import BLANK
 from .geometry import Cell
@@ -43,10 +45,10 @@ class CellAccent(TypedDict):
 # boundary, so the runtime type has to stay a dict -- these just say which
 # dicts mean something. An unrecognised one resolves to no cell and is
 # dropped, never raised.
-Accent = BeforeLineAccent | CornerAccent | CellAccent
+Accent = Union[BeforeLineAccent, CornerAccent, CellAccent]
 
 
-@dataclasses.dataclass(frozen=True, slots=True)
+@dataclasses.dataclass(frozen=True)
 class Board:
     """One laid-out board: every cell's character, and which are accented."""
 

@@ -3,7 +3,8 @@ on: [push, pull_request]
 jobs:
   test:
     # 3.11 is Kodi 21 (Omega)'s interpreter and the syntax floor; 3.13 guards
-    # against breakage on newer interpreters. Kodi 19/20 (3.8) are not targeted.
+    # against breakage on newer interpreters. The add-ons themselves must also
+    # import on 3.8, which the official Kodi repository checks for.
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -34,6 +35,11 @@ jobs:
       # runner). In CI they must all run -- a skip here means the data is
       # genuinely missing, which is a packaging regression.
       - run: uv run --no-sync --no-build pytest -v --strict-markers -W error::UserWarning
+      - name: add-ons import on Python 3.8
+        run: |
+          for addon in screensaver.splitflap script.splitflap.source.recentlyadded; do
+            uv run --no-project --python 3.8 python tools/check_imports.py "$addon"
+          done
       - name: no tests were skipped
         run: |
           uv run --no-sync --no-build pytest -q 2>&1 | tee /tmp/pytest.out

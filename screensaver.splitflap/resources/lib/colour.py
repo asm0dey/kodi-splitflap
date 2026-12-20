@@ -10,6 +10,8 @@ Pure: this module never imports xbmc, so it can't log a bad value itself.
 `to_argb` returns None on anything invalid; the Kodi shell that calls it is
 the one place with a logger, and decides the fallback.
 """
+from __future__ import annotations
+
 import re
 
 _HEX6 = re.compile(r"^#?([0-9A-Fa-f]{6})$")

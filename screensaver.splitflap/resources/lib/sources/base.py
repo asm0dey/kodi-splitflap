@@ -8,6 +8,8 @@ One method suffices because identical content produces zero paint ops --
 refreshing in place and advancing are indistinguishable at the render
 layer. refresh_in is what stops a fast poll racing the phrase list.
 """
+from __future__ import annotations
+
 import dataclasses
 from collections.abc import Sequence
 from typing import Any, TypedDict
@@ -15,7 +17,7 @@ from typing import Any, TypedDict
 from ..layout import Accent
 
 
-@dataclasses.dataclass(frozen=True, slots=True)
+@dataclasses.dataclass(frozen=True)
 class Content:
     """One board's worth of content, plus when to ask for the next.
 

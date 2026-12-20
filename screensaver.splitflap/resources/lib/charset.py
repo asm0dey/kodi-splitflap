@@ -4,6 +4,8 @@ Capitals-only extended ASCII. Defined as an explicit codepoint list rather
 than a range minus guesswork, so the uppercase-closure invariant in the
 tests can be trusted.
 """
+from __future__ import annotations
+
 BLANK = " "
 TOFU = "□"
 

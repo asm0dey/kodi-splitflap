@@ -57,7 +57,7 @@ class FoldOp(NamedTuple):
     progress: float
 
 
-@dataclasses.dataclass(slots=True)
+@dataclasses.dataclass
 class _Cell:
     """One tile's animation state. Mutable: it IS the state machine."""
 
